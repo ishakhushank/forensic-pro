@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-base-black: #020408;
+  --color-base-charcoal: #060A12;
+  --color-accent-teal: #14B8A6;
+  --color-accent-bright-teal: #2DD4BF;
+  --color-accent-cyan: #22D3EE;
+  --color-accent-steel: #475569;
+  --color-accent-frost: #F8FAFC;
+}
+
+@layer base {
+  body {
+    @apply bg-base-black text-accent-frost font-sans selection:bg-accent-teal/30 selection:text-white antialiased;
+  }
+}
+
+.custom-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.glass-panel {
+  @apply bg-white/[0.015] backdrop-blur-[40px] border border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.8)];
+}
+
+.atmosphere {
+  @apply absolute inset-0 opacity-30;
+  background: 
+    radial-gradient(circle at 5% 5%, rgba(20, 184, 166, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 95% 95%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #020408 0%, transparent 100%);
+}
+
+.scan-line {
+  @apply absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent-cyan/10 to-transparent pointer-events-none;
+}
+
+.chromatic-text {
+  position: relative;
+  text-shadow: 
+    -1px 0 rgba(20, 184, 166, 0.4),
+    1px 0 rgba(34, 211, 238, 0.4);
+}
+
+.schematic-line {
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 0.5px;
+  fill: none;
+}
